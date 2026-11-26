@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.freebuff/
+
+# Registros de compilación
+*.log
+
+# APKs y artefactos
+*.apk
+*.aab
+
+# Android: credenciales de firma y rutas locales
+android/keystore.properties
+android/*.jks
+android/*.keystore
+android/local.properties
+
+# Android: salidas de compilación y código generado
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/
+android/app/src/main/res/xml/config.xml
+
+# Entorno
+.env
+.env.*

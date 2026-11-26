@@ -1,0 +1,80 @@
+export const mateDrills = [
+  {
+    id: 'mate-dama',
+    title: 'Mate con dama',
+    piece: 'Dama',
+    fen: '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1',
+    solution: 'Qg7#',
+    idea: 'Con el rey enemigo acorralado en la esquina, la dama remata desde g7 protegida por tu rey. Es el mate más básico y el que más partidas decide.',
+  },
+  {
+    id: 'mate-torre',
+    title: 'Mate del pasillo',
+    piece: 'Torre',
+    fen: '7k/8/6K1/8/8/8/8/R7 w - - 0 1',
+    solution: 'Ra8#',
+    idea: 'La torre entra en la octava fila y el rey no puede escapar porque su propia estructura no le deja casillas. El mate de pasillo aparece en todos los niveles.',
+  },
+  {
+    id: 'mate-caballo',
+    title: 'Mate ahogado',
+    piece: 'Caballo',
+    fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1',
+    solution: 'Nf7#',
+    idea: 'El caballo da el jaque imposible de bloquear mientras las piezas del rival ahogan a su propio rey. Por eso se llama mate ahogado.',
+  },
+  {
+    id: 'mate-alfil',
+    title: 'Mate de alfiles',
+    piece: 'Alfil',
+    fen: '7k/8/6K1/8/2B5/B7/8/8 w - - 0 1',
+    solution: 'Bb2#',
+    idea: 'Dos alfiles en diagonales largas cubren todas las casillas de escape. El alfil de c4 controla g8 y el de b2 da el jaque final sobre h8.',
+  },
+  {
+    id: 'mate-peon',
+    title: 'Mate con peón',
+    piece: 'Peón',
+    fen: '7k/5K1p/6P1/8/8/8/8/8 w - - 0 1',
+    solution: 'g7#',
+    idea: 'El peón también da mate: g7 ataca h8 y tu rey cubre la casilla de captura y la huida por g8. El peón más humilde decide la partida.',
+  },
+]
+
+export const checkDrills = [
+  {
+    id: 'jaque-dama',
+    title: 'Jaque con dama',
+    piece: 'Dama',
+    fen: '6k1/8/8/8/8/8/8/3Q2K1 w - - 0 1',
+    idea: 'La dama da jaque desde lejos: busca la fila, columna o diagonal que apunta al rey. Aquí Qd8+ utiliza la octava fila.',
+  },
+  {
+    id: 'jaque-torre',
+    title: 'Jaque con torre',
+    piece: 'Torre',
+    fen: '6k1/8/8/8/8/8/8/R5K1 w - - 0 1',
+    idea: 'La torre necesita una fila o columna limpia. Ra8+ ataca al rey en su propia fila y le quita la octava.',
+  },
+  {
+    id: 'jaque-alfil',
+    title: 'Jaque con alfil',
+    piece: 'Alfil',
+    fen: '4k3/8/8/8/8/8/8/5B1K w - - 0 1',
+    idea: 'El alfil solo da jaque por diagonales. Bb5+ usa la diagonal f1–b5–e8 para alcanzar al rey.',
+  },
+  {
+    id: 'jaque-caballo',
+    title: 'Jaque con caballo',
+    piece: 'Caballo',
+    fen: '4k3/8/8/3N4/8/8/8/6K1 w - - 0 1',
+    idea: 'El caballo salta en L y sus jaques no se pueden bloquear. Nc7+ o Nf6+ alcanzan al rey desde casillas que ninguna otra pieza ve.',
+  },
+  {
+    id: 'jaque-peon',
+    title: 'Jaque con peón',
+    piece: 'Peón',
+    fen: '8/8/8/3k4/8/4P3/8/6K1 w - - 0 1',
+    idea: 'El peón ataca en diagonal hacia delante. e4+ golpea al rey en d5 y demuestra que hasta el peón más humilde da jaque.',
+  },
+]

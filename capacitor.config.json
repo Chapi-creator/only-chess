@@ -1,0 +1,14 @@
+{
+  "appId": "com.gambitlab.app",
+  "appName": "Only Chess",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0a0c0f"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
+  }
+}
