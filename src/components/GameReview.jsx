@@ -7,7 +7,8 @@ import { updateArchivedGame } from '../lib/gameArchive.js'
 import { buildPgn, copyText, downloadText } from '../lib/pgn.js'
 import { buildAnalysis, summarize } from '../lib/gameAnalysis.js'
 import { moveIdea } from '../lib/coachAnalysis.js'
-import { capitalize, moveWords } from '../lib/moveText.js'
+import { capitalize, moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 const OUTCOMES = { win: 'Victoria', loss: 'Derrota', draw: 'Tablas' }
@@ -38,6 +39,7 @@ function lowerFirst(text) {
 }
 
 export default function GameReview({ game, onClose, onUpdated }) {
+  const showSan = useShowSan()
   const { fens, moves } = useMemo(() => {
     const chess = new Chess()
     const positions = [chess.fen()]
@@ -99,7 +101,9 @@ export default function GameReview({ game, onClose, onUpdated }) {
   const moveLabel =
     ply === 0
       ? 'Posición inicial'
-      : `${Math.ceil(ply / 2)}${ply % 2 === 1 ? '.' : '…'} ${current?.san ?? ''}`
+      : `${Math.ceil(ply / 2)}${ply % 2 === 1 ? '.' : '…'} ${
+          showSan ? (current?.san ?? '') : capitalize(moveWords(fens[ply - 1], current?.san))
+        }`
 
   const loss = ply > 0 ? (analysis?.losses?.[ply - 1] ?? null) : null
   const bestSan = ply > 0 ? (analysis?.best?.[ply - 1] ?? null) : null
@@ -125,12 +129,12 @@ export default function GameReview({ game, onClose, onUpdated }) {
     const playedText = moveWords(fens[ply - 1], current.san)
     const bestText = bestSan ? moveWords(fens[ply - 1], bestSan) : ''
     const text = good
-      ? `Jugaste ${playedText} (${current.san}). Era la mejor jugada de la posición.${idea ? ` ${idea.charAt(0).toUpperCase()}${idea.slice(1)}.` : ''}`
+      ? `Jugaste ${withSan(playedText, current.san, showSan)}. Era la mejor jugada de la posición.${idea ? ` ${idea.charAt(0).toUpperCase()}${idea.slice(1)}.` : ''}`
       : bestSan
-        ? `Jugaste ${playedText} (${current.san}). Lo mejor era ${bestText} (${bestSan})${idea ? `: ${lowerFirst(idea)}` : ''}. Coste: ${cost} peones de evaluación.`
-        : `Jugaste ${playedText} (${current.san}). El coach no encontró una jugada claramente mejor, pero revisa las amenazas del rival.`
+        ? `Jugaste ${withSan(playedText, current.san, showSan)}. Lo mejor era ${withSan(bestText, bestSan, showSan)}${idea ? `: ${lowerFirst(idea)}` : ''}. Coste: ${cost} peones de evaluación.`
+        : `Jugaste ${withSan(playedText, current.san, showSan)}. El coach no encontró una jugada claramente mejor, pero revisa las amenazas del rival.`
     return { text, idea, cost, playedText, bestText }
-  }, [analysis, ply, current, bestSan, loss, isBest, fens])
+  }, [analysis, ply, current, bestSan, loss, isBest, fens, showSan])
 
   const blunderCount = useMemo(() => {
     if (!analysis) return 0
@@ -316,8 +320,8 @@ export default function GameReview({ game, onClose, onUpdated }) {
             className={`review-chip ${ply === index + 1 ? 'active' : ''}`}
             onClick={() => setPly(index + 1)}
           >
-            {move.color === 'w' ? `${Math.floor(index / 2) + 1}.` : ''}
-            {move.san}
+            {move.color === 'w' ? `${Math.floor(index / 2) + 1}.` : ''}{' '}
+            {showSan ? move.san : capitalize(moveWords(fens[index], move.san))}
           </button>
         ))}
       </div>
@@ -359,8 +363,8 @@ export default function GameReview({ game, onClose, onUpdated }) {
                   Mejor jugada:{' '}
                   <strong className="ok">
                     {capitalize(moveWords(fens[ply - 1], bestSan))}
-                  </strong>{' '}
-                  <span className="move-san">({bestSan})</span>
+                  </strong>
+                  {showSan && <span className="move-san"> ({bestSan})</span>}
                   {beforeCp != null && evalCp != null
                     ? ` · ${formatEval(beforeCp)} → ${formatEval(evalCp)}`
                     : ''}
@@ -392,14 +396,13 @@ export default function GameReview({ game, onClose, onUpdated }) {
                       <strong>
                         {Math.floor(moment.index / 2) + 1}
                         {moment.index % 2 === 0 ? '.' : '…'} {capitalize(moment.plain)}
-                        {' '}
-                        <span className="move-san">({moment.san})</span>
+                        {showSan && <span className="move-san"> ({moment.san})</span>}
                       </strong>
                       <span className={`report-tag ${moment.tone}`}>{moment.title}</span>
                     </span>
                     <span className="tiny muted">
                       Mejor: {moment.bestPlain ? capitalize(moment.bestPlain) : '—'}
-                      {moment.best ? ` (${moment.best})` : ''} · −{(moment.loss / 100).toFixed(1)}{' '}
+                      {showSan && moment.best ? ` (${moment.best})` : ''} · −{(moment.loss / 100).toFixed(1)}{' '}
                       peones
                     </span>
                   </button>

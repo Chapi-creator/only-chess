@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from './Board.jsx'
-import { capitalize, moveWords } from '../lib/moveText.js'
+import { capitalize, moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 const clean = (san) => (san ?? '').replace(/[+#!?]/g, '')
 
@@ -23,6 +24,7 @@ export default function PositionSolver({
   idea = '',
   onDone,
 }) {
+  const showSan = useShowSan()
   const [chess] = useState(() => new Chess(fen))
   const [boardFen, setBoardFen] = useState(fen)
   const [selected, setSelected] = useState(null)
@@ -65,7 +67,7 @@ export default function PositionSolver({
     if (result) return
     finish(
       'failed',
-      `La jugada era ${solvedMove.text} (${solvedMove.san})${idea ? `: ${withoutPeriod(lowerFirst(idea))}` : ''}.`,
+      `La jugada era ${withSan(solvedMove.text, solvedMove.san, showSan)}${idea ? `: ${withoutPeriod(lowerFirst(idea))}` : ''}.`,
     )
   }
 
@@ -93,7 +95,7 @@ export default function PositionSolver({
           setSelected(null)
           finish(
             'solved',
-            `Correcto: ${solvedMove.text} (${solvedMove.san})${idea ? ` · ${withoutPeriod(lowerFirst(idea))}` : ''}.`,
+            `Correcto: ${withSan(solvedMove.text, solvedMove.san, showSan)}${idea ? ` · ${withoutPeriod(lowerFirst(idea))}` : ''}.`,
           )
           return
         }
@@ -151,8 +153,8 @@ export default function PositionSolver({
         <section className="card">
           <h2>La jugada correcta</h2>
           <p>
-            <strong className="ok">{capitalize(solvedMove.text)}</strong>{' '}
-            <span className="move-san">({solvedMove.san})</span>
+            <strong className="ok">{capitalize(solvedMove.text)}</strong>
+            {showSan && <span className="move-san"> ({solvedMove.san})</span>}
             {idea ? `. ${withoutPeriod(idea.charAt(0).toUpperCase() + idea.slice(1))}.` : '.'}
           </p>
         </section>

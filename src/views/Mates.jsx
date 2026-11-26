@@ -4,7 +4,8 @@ import Board from '../components/Board.jsx'
 import { useMoveAnimation } from '../lib/animations.js'
 import { playMoveSound, playSound } from '../lib/sound.js'
 import { checkDrills, mateDrills } from '../data/mates.js'
-import { moveWords } from '../lib/moveText.js'
+import { moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 function DrillTrainer({ drill, goal, onSolved }) {
   const gameRef = useRef(null)
@@ -14,6 +15,7 @@ function DrillTrainer({ drill, goal, onSolved }) {
   const [lastMove, setLastMove] = useState(null)
   const [message, setMessage] = useState(null)
   const [solved, setSolved] = useState(false)
+  const showSan = useShowSan()
   const { animations, animate, clear } = useMoveAnimation()
 
   const game = gameRef.current
@@ -66,8 +68,8 @@ function DrillTrainer({ drill, goal, onSolved }) {
       tone: 'good',
       text:
         goal === 'mate'
-          ? `¡Mate con ${drill.piece.toLowerCase()}! Mueve ${moveWords(drill.fen, move.san)} (${move.san}).`
-          : `¡Jaque con ${drill.piece.toLowerCase()}! Mueve ${moveWords(drill.fen, move.san)} (${move.san}).`,
+          ? `¡Mate con ${drill.piece.toLowerCase()}! Mueve ${withSan(moveWords(drill.fen, move.san), move.san, showSan)}.`
+          : `¡Jaque con ${drill.piece.toLowerCase()}! Mueve ${withSan(moveWords(drill.fen, move.san), move.san, showSan)}.`,
     })
     onSolved?.()
   }
@@ -89,7 +91,10 @@ function DrillTrainer({ drill, goal, onSolved }) {
   function showHint() {
     if (solved) return
     if (goal === 'mate') {
-      setMessage({ tone: 'hint', text: `Pista: ${moveWords(drill.fen, drill.solution)} (${drill.solution}).` })
+      setMessage({
+        tone: 'hint',
+        text: `Pista: ${withSan(moveWords(drill.fen, drill.solution), drill.solution, showSan)}.`,
+      })
       return
     }
     for (const move of game.moves({ verbose: true })) {
@@ -99,7 +104,7 @@ function DrillTrainer({ drill, goal, onSolved }) {
       if (check) {
         setMessage({
           tone: 'hint',
-          text: `Pista: ${moveWords(game.fen(), move.san)} (${move.san}).`,
+          text: `Pista: ${withSan(moveWords(game.fen(), move.san), move.san, showSan)}.`,
         })
         return
       }

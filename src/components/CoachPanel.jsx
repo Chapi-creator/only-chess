@@ -1,6 +1,8 @@
 import { capitalize, moveWords, sanWords } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 export default function CoachPanel({ fen, briefing, botNote, messages }) {
+  const showSan = useShowSan()
   const plain = (san) => (fen ? moveWords(fen, san) : sanWords(san))
 
   return (
@@ -8,8 +10,8 @@ export default function CoachPanel({ fen, briefing, botNote, messages }) {
       {botNote && (
         <article className="coach-block">
           <span className="coach-label">
-            El rival jugó {botNote.plain ?? sanWords(botNote.san)}{' '}
-            {botNote.san && <span className="move-san">({botNote.san})</span>}
+            El rival jugó {botNote.plain ?? sanWords(botNote.san)}
+            {showSan && botNote.san && <span className="move-san"> ({botNote.san})</span>}
           </span>
           <p>{botNote.text}</p>
         </article>
@@ -27,8 +29,8 @@ export default function CoachPanel({ fen, briefing, botNote, messages }) {
               <div className="coach-row">
                 <span className="coach-label">Tu mejor jugada</span>
                 <strong className="coach-best">
-                  {capitalize(plain(briefing.best.san))}{' '}
-                  <span className="move-san">({briefing.best.san})</span>
+                  {capitalize(plain(briefing.best.san))}
+                  {showSan && <span className="move-san"> ({briefing.best.san})</span>}
                 </strong>
               </div>
               <p>{briefing.best.idea}.</p>
@@ -40,8 +42,8 @@ export default function CoachPanel({ fen, briefing, botNote, messages }) {
               {briefing.options.map((option) => (
                 <li key={option.san}>
                   <strong>
-                    {capitalize(plain(option.san))}{' '}
-                    <span className="move-san">({option.san})</span>
+                    {capitalize(plain(option.san))}
+                    {showSan && <span className="move-san"> ({option.san})</span>}
                   </strong>{' '}
                   — {option.idea.toLowerCase()}
                 </li>

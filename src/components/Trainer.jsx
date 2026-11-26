@@ -3,7 +3,8 @@ import { Chess } from 'chess.js'
 import Board from './Board.jsx'
 import { useMoveAnimation } from '../lib/animations.js'
 import { playMoveSound, playSound } from '../lib/sound.js'
-import { moveWords } from '../lib/moveText.js'
+import { moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 const strip = (san) => san.replace(/[+#!?]/g, '')
 
@@ -21,6 +22,7 @@ export default function Trainer({
   orientation,
   label = 'Practica la línea',
 }) {
+  const showSan = useShowSan()
   const gameRef = useRef(null)
   if (gameRef.current === null) gameRef.current = newGame(startMoves)
 
@@ -148,7 +150,10 @@ export default function Trainer({
   function hint() {
     if (done || ply >= line.length) return
     if (game.turn() !== side) return
-    setMessage({ type: 'hint', text: `Pista: ${moveWords(game.fen(), line[ply])} (${line[ply]}).` })
+    setMessage({
+      type: 'hint',
+      text: `Pista: ${withSan(moveWords(game.fen(), line[ply]), line[ply], showSan)}.`,
+    })
   }
 
   return (

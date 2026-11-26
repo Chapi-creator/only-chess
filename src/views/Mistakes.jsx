@@ -3,7 +3,8 @@ import { Chess } from 'chess.js'
 import Board from '../components/Board.jsx'
 import { pawns } from '../lib/coach.js'
 import { moveIdea } from '../lib/coachAnalysis.js'
-import { capitalize, moveWords } from '../lib/moveText.js'
+import { capitalize, moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 import {
   buildMistakePuzzles,
   dueMistakes,
@@ -35,6 +36,7 @@ function shortDate(iso) {
 }
 
 export default function Mistakes({ progress }) {
+  const showSan = useShowSan()
   const [version, setVersion] = useState(0)
   const puzzles = useMemo(() => buildMistakePuzzles(), [version])
   const schedules = useMemo(() => readSchedules(), [version])
@@ -186,7 +188,7 @@ export default function Mistakes({ progress }) {
                   </div>
                   <p className="gambit-idea">
                     De tu partida del {shortDate(puzzle.date)} · jugaste{' '}
-                    {moveWords(puzzle.fen, puzzle.played)} ({puzzle.played})
+                    {withSan(moveWords(puzzle.fen, puzzle.played), puzzle.played, showSan)}
                   </p>
                   <div className="gambit-meta">
                     <span>{puzzle.mode === 'coach' ? 'Coach' : 'Partida única'}</span>
@@ -205,6 +207,7 @@ export default function Mistakes({ progress }) {
 }
 
 function PuzzleTrainer({ puzzle, progress, hasNext, position, onNext, onExit }) {
+  const showSan = useShowSan()
   const [chess] = useState(() => new Chess(puzzle.fen))
   const [fen, setFen] = useState(puzzle.fen)
   const [selected, setSelected] = useState(null)
@@ -237,7 +240,7 @@ function PuzzleTrainer({ puzzle, progress, hasNext, position, onNext, onExit }) 
     const prefix = firstTry ? 'Correcto' : 'Bien'
     setResult('solved')
     setMessage(
-      `${prefix}. Era ${solution.text} (${solution.san})${solution.idea ? `: ${lowerFirst(solution.idea)}` : ''}.`,
+      `${prefix}. Era ${withSan(solution.text, solution.san, showSan)}${solution.idea ? `: ${lowerFirst(solution.idea)}` : ''}.`,
     )
     gradePuzzle(puzzle.id, { solved: true, firstTry })
     progress.addMistake?.(puzzle.id)
@@ -247,8 +250,8 @@ function PuzzleTrainer({ puzzle, progress, hasNext, position, onNext, onExit }) 
     if (result) return
     setResult('failed')
     setMessage(
-      `La jugada era ${solution.text} (${solution.san})${solution.idea ? `: ${lowerFirst(solution.idea)}` : ''}. ` +
-        `Habías jugado ${moveWords(puzzle.fen, puzzle.played)} (${puzzle.played}), que costó ${pawns(puzzle.loss)} peones de evaluación.`,
+      `La jugada era ${withSan(solution.text, solution.san, showSan)}${solution.idea ? `: ${lowerFirst(solution.idea)}` : ''}. ` +
+        `Habías jugado ${withSan(moveWords(puzzle.fen, puzzle.played), puzzle.played, showSan)}, que costó ${pawns(puzzle.loss)} peones de evaluación.`,
     )
     gradePuzzle(puzzle.id, { solved: false, firstTry: false })
   }
@@ -354,8 +357,8 @@ function PuzzleTrainer({ puzzle, progress, hasNext, position, onNext, onExit }) 
           <section className="card">
             <h2>La jugada correcta</h2>
             <p>
-              <strong className="ok">{capitalize(solution.text)}</strong>{' '}
-              <span className="move-san">({solution.san})</span>
+              <strong className="ok">{capitalize(solution.text)}</strong>
+              {showSan && <span className="move-san"> ({solution.san})</span>}
               {solution.idea ? ` · ${upperFirst(solution.idea)}.` : '.'}
             </p>
             <p className="tiny muted">

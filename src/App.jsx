@@ -3,7 +3,9 @@ import Home from './views/Home.jsx'
 import Play from './views/Play.jsx'
 import Challenges from './views/Challenges.jsx'
 import Academy from './views/Academy.jsx'
+import Onboarding from './views/Onboarding.jsx'
 import { useProgress } from './lib/progress.js'
+import { completeOnboarding, hasSeenOnboarding } from './lib/onboarding.js'
 
 function Icon({ name }) {
   const shapes = {
@@ -55,12 +57,19 @@ const TABS = [
 
 export default function App() {
   const [tab, setTab] = useState('home')
+  const [tutorial, setTutorial] = useState(() => !hasSeenOnboarding())
   const progress = useProgress()
 
   return (
     <div className="app">
       <main className="main">
-        {tab === 'home' && <Home progress={progress} go={setTab} />}
+        {tab === 'home' && (
+          <Home
+            progress={progress}
+            go={setTab}
+            onShowTutorial={() => setTutorial(true)}
+          />
+        )}
         {tab === 'play' && <Play progress={progress} />}
         {tab === 'challenges' && <Challenges progress={progress} />}
         {tab === 'academy' && <Academy />}
@@ -80,6 +89,15 @@ export default function App() {
           </button>
         ))}
       </nav>
+
+      {tutorial && (
+        <Onboarding
+          onClose={() => {
+            completeOnboarding()
+            setTutorial(false)
+          }}
+        />
+      )}
     </div>
   )
 }

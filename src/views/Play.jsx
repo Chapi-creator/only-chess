@@ -12,7 +12,8 @@ import { addArchivedGame, addArchivedGames, readArchive } from '../lib/gameArchi
 import { estimateRating, levelLabel } from '../lib/rating.js'
 import { buildPgnMany, copyText, downloadText, pgnToGames } from '../lib/pgn.js'
 import GameReview from '../components/GameReview.jsx'
-import { moveWords } from '../lib/moveText.js'
+import { moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 const STYLE_OPTIONS = [
@@ -51,6 +52,7 @@ const fmtClock = (ms) => {
 const clean = (san) => (san ?? '').replace(/[+#!?]/g, '')
 
 export default function Play({ progress }) {
+  const showSan = useShowSan()
   const [phase, setPhase] = useState('setup')
   const [mode, setMode] = useState('coach')
   const [level, setLevel] = useState('auto')
@@ -60,6 +62,18 @@ export default function Play({ progress }) {
   const [clock, setClock] = useState({ w: 0, b: 0 })
   const [fen, setFen] = useState(START)
   const [history, setHistory] = useState([])
+  const historyWords = useMemo(() => {
+    const simulation = new Chess()
+    return history.map((san) => {
+      const text = moveWords(simulation.fen(), san)
+      try {
+        simulation.move(san)
+      } catch {
+        // Si una jugada no se puede reproducir, se queda su descripción.
+      }
+      return text
+    })
+  }, [history])
   const [selected, setSelected] = useState(null)
   const [lastMove, setLastMove] = useState(null)
   const [thinking, setThinking] = useState(false)
@@ -553,7 +567,7 @@ export default function Play({ progress }) {
       tone: 'hint',
       title: 'Pista del coach',
       text: san
-        ? `Prueba ${moveWords(chess.fen(), san)} (${san}).${idea ? ` ${idea}.` : ' Es la jugada que la posición pide.'}`
+        ? `Prueba ${withSan(moveWords(chess.fen(), san), san, showSan)}.${idea ? ` ${idea}.` : ' Es la jugada que la posición pide.'}`
         : 'No encontré una jugada clara.',
     })
   }
@@ -1107,7 +1121,8 @@ export default function Play({ progress }) {
         <div className="move-strip" aria-label="Jugadas de la partida">
           {history.map((san, index) => (
             <span key={`${index}-${san}`} className="move-chip">
-              {index % 2 === 0 ? `${Math.floor(index / 2) + 1}.` : ''} {san}
+              {index % 2 === 0 ? `${Math.floor(index / 2) + 1}.` : ''}{' '}
+              {showSan ? san : historyWords[index] ?? san}
             </span>
           ))}
         </div>

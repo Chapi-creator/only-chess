@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import Board from './Board.jsx'
+import { moveWords, withSan } from '../lib/moveText.js'
+import { useShowSan } from '../lib/settings.js'
 
 function buildLine(example) {
   const game = example.fen ? new Chess(example.fen) : new Chess()
@@ -26,6 +28,7 @@ function buildLine(example) {
 }
 
 export default function ConceptBoard({ example, title }) {
+  const showSan = useShowSan()
   const { positions, moves, broken } = useMemo(() => buildLine(example), [example])
   const [ply, setPly] = useState(0)
   const [selected, setSelected] = useState(null)
@@ -101,7 +104,11 @@ export default function ConceptBoard({ example, title }) {
           next()
         } else {
           setFeedback(
-            `Esa no es la jugada del concepto. Prueba ${expected.san}: ${expected.note}`,
+            `Esa no es la jugada del concepto. Prueba ${withSan(
+              moveWords(positions[ply], expected.san),
+              expected.san,
+              showSan,
+            )}: ${expected.note}`,
           )
           setHint(true)
           setSelected(null)
@@ -153,7 +160,9 @@ export default function ConceptBoard({ example, title }) {
           <div className="concept-steps">
             <span className="concept-step-meta">
               {ply === 0 ? 'Posición inicial' : `Paso ${ply} de ${total}`}
-              {ply > 0 && current ? ` · ${current.san}` : ''}
+              {ply > 0 && current
+                ? ` · ${showSan ? current.san : moveWords(positions[ply - 1], current.san)}`
+                : ''}
             </span>
             <span className="tiny muted">
               {ply === total
@@ -199,7 +208,7 @@ export default function ConceptBoard({ example, title }) {
                 {current.color === 'w'
                   ? `${Math.ceil(ply / 2)}.`
                   : `${Math.ceil(ply / 2)}…`}{' '}
-                {current.san}
+                {showSan ? current.san : moveWords(positions[ply - 1], current.san)}
               </strong>
               <p>{current.note}</p>
             </div>

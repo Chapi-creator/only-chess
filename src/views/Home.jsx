@@ -7,6 +7,7 @@ import { dailyStreak, todayKey } from '../lib/daily.js'
 import { readDailySession } from '../lib/dailySession.js'
 import { backupSummary, buildBackupText, parseBackup, restoreBackup } from '../lib/backup.js'
 import { copyText, downloadText } from '../lib/pgn.js'
+import { setShowSan, useShowSan } from '../lib/settings.js'
 import Daily from './Daily.jsx'
 
 const OUTCOMES = { win: 'Victoria', loss: 'Derrota', draw: 'Tablas' }
@@ -23,7 +24,8 @@ const fmtDate = (iso) => {
   }
 }
 
-export default function Home({ progress, go }) {
+export default function Home({ progress, go, onShowTutorial }) {
+  const showSan = useShowSan()
   const [dailyOpen, setDailyOpen] = useState(false)
   const [backupOpen, setBackupOpen] = useState(false)
   const [backupText, setBackupText] = useState('')
@@ -294,6 +296,39 @@ export default function Home({ progress, go }) {
           <li>Si no ves la razón de una jugada, no la juegues: busca la pieza mal defendida.</li>
           <li>Con ventaja, simplifica. Con desventaja, complica.</li>
         </ul>
+      </section>
+
+      <section className="section settings-section">
+        <div className="section-head">
+          <h2>Ajustes</h2>
+        </div>
+        <section className="card settings-card">
+          <div className="setting-row">
+            <div>
+              <strong>Mostrar notación</strong>
+              <p className="tiny muted">
+                Añade (Nf7), (Qh4#) junto a la explicación en palabras.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn ghost small"
+              aria-pressed={showSan}
+              onClick={() => setShowSan(!showSan)}
+            >
+              {showSan ? 'Activada' : 'Desactivada'}
+            </button>
+          </div>
+          <div className="setting-row">
+            <div>
+              <strong>Tutorial para principiantes</strong>
+              <p className="tiny muted">Piezas, casillas, jaque y mate en 2 minutos.</p>
+            </div>
+            <button type="button" className="btn ghost small" onClick={onShowTutorial}>
+              Ver tutorial
+            </button>
+          </div>
+        </section>
       </section>
 
       <section className="section backup-section">
