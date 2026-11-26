@@ -113,4 +113,14 @@ scripts/        validación de contenido
 
 ## Licencia
 
-El código de la aplicación no declara una licencia propia. Stockfish se distribuye bajo **GPLv3**; su texto está en [`public/engine/COPYING.txt`](public/engine/COPYING.txt) y su código fuente en [official-stockfish/Stockfish](https://github.com/official-stockfish/Stockfish).
+Only Chess se distribuye bajo la **GNU General Public License, versión 3** (GPLv3). El texto completo está en [`LICENSE`](LICENSE).
+
+Esto significa que podés usar, estudiar, modificar y redistribuir el proyecto, incluso comercialmente, siempre que:
+
+- Las versiones modificadas se distribuyan también bajo GPLv3.
+- Se mantenga disponible el código fuente correspondiente.
+- Se conserve el aviso de licencia y se indiquen los cambios.
+
+El software se entrega **sin garantías**, tal como detalla la licencia.
+
+Se eligió GPLv3 porque **Stockfish**, el motor de análisis incluido compilado a WebAssembly en `public/engine`, también es GPLv3. Su licencia está en [`public/engine/COPYING.txt`](public/engine/COPYING.txt) y su código fuente en [official-stockfish/Stockfish](https://github.com/official-stockfish/Stockfish). Quien redistribuya el APK debe incluir o enlazar tanto el código de esta app como el de Stockfish.
