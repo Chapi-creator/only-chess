@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js'
 import { gmInsight } from '../data/gmPrinciples.js'
 import { cpFromInfo, uciToSan } from './stockfish.js'
+import { moveWords, sanWords } from './moveText.js'
 
 const PIECE = { p: 'peón', n: 'caballo', b: 'alfil', r: 'torre', q: 'dama', k: 'rey' }
 const VALUE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 }
@@ -208,9 +209,19 @@ export function buildBriefing({ fen, info, color, ply }) {
     .map((san) => ({ san, idea: ideaFor(san) }))
 
   const continuation = first?.san ?? []
+  const continuationText = []
+  const simulation = new Chess(fen)
+  for (const san of continuation.slice(0, 4)) {
+    continuationText.push(moveWords(simulation.fen(), san))
+    try {
+      simulation.move(san)
+    } catch {
+      break
+    }
+  }
   const prediction =
     continuation.length >= 2
-      ? `Si juegas ${continuation[0]}, la respuesta más probable del rival es ${continuation[1]}.`
+      ? `Si juegas ${moveWords(fen, continuation[0])} (${continuation[0]}), la respuesta más probable del rival es ${sanWords(continuation[1])}.`
       : ''
 
   const dangers = hangingPieces(chess, color).slice(0, 2).map(dangerText)
@@ -226,21 +237,24 @@ export function buildBriefing({ fen, info, color, ply }) {
     plan: phaseAdvice(ply),
     gm: gmInsight(fen, color, ply),
     continuation: continuation.slice(0, 4),
+    continuationText,
   }
 }
 
 /** Explica la jugada que acaba de hacer el bot y las amenazas que deja. */
-export function botExplanation({ fenAfter, move, color, userColor }) {
+export function botExplanation({ fenBefore, fenAfter, move, color, userColor }) {
   if (!move) return null
   const chess = new Chess(fenAfter)
+  const plain = fenBefore ? moveWords(fenBefore, move.san) : sanWords(move.san)
   const idea = moveIdea(chess, move)
   const threats = hangingPieces(chess, userColor).slice(0, 2)
-  const parts = [`${describeMove(chess, move)}.`]
+  const parts = [`${plain.charAt(0).toUpperCase()}${plain.slice(1)}.`]
   if (idea) parts.push(`${idea}.`)
   for (const threat of threats) parts.push(dangerText(threat))
   if (chess.isCheckmate()) parts.push('Es mate: la partida terminó.')
   return {
     san: move.san,
+    plain,
     text: parts.join(' '),
     threats: threats.length,
   }

@@ -12,6 +12,7 @@ import { addArchivedGame, addArchivedGames, readArchive } from '../lib/gameArchi
 import { estimateRating, levelLabel } from '../lib/rating.js'
 import { buildPgnMany, copyText, downloadText, pgnToGames } from '../lib/pgn.js'
 import GameReview from '../components/GameReview.jsx'
+import { moveWords } from '../lib/moveText.js'
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 const STYLE_OPTIONS = [
@@ -297,6 +298,7 @@ export default function Play({ progress }) {
       }
     }
 
+    const beforeFen = chess.fen()
     let played = null
     try {
       played = chess.move({ from: picked.from, to: picked.to, promotion: picked.promotion })
@@ -325,6 +327,7 @@ export default function Play({ progress }) {
     if (activeMode === 'coach') {
       setBotNote(
         botExplanation({
+          fenBefore: beforeFen,
           fenAfter: chess.fen(),
           move: played,
           color: playerColor === 'w' ? 'b' : 'w',
@@ -510,6 +513,8 @@ export default function Play({ progress }) {
           loss,
           bestSan,
           userSan: move.san,
+          userText: moveWords(beforeFen, move.san),
+          bestText: bestSan ? moveWords(beforeFen, bestSan) : '',
           ply: newHistory.length - 1,
           isBest: clean(bestSan) === clean(move.san),
         }),
@@ -548,7 +553,7 @@ export default function Play({ progress }) {
       tone: 'hint',
       title: 'Pista del coach',
       text: san
-        ? `Prueba ${san}.${idea ? ` ${idea}.` : ' Es la jugada que la posición pide.'}`
+        ? `Prueba ${moveWords(chess.fen(), san)} (${san}).${idea ? ` ${idea}.` : ' Es la jugada que la posición pide.'}`
         : 'No encontré una jugada clara.',
     })
   }
@@ -1111,7 +1116,7 @@ export default function Play({ progress }) {
       {phase === 'playing' && (
         <>
           {coaching && (
-            <CoachPanel briefing={briefing} botNote={botNote} messages={messages} />
+            <CoachPanel fen={fen} briefing={briefing} botNote={botNote} messages={messages} />
           )}
           {!coaching && messages.length > 0 && (
             <div className="coach-feed">

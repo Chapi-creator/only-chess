@@ -4,6 +4,7 @@ import Board from '../components/Board.jsx'
 import { useMoveAnimation } from '../lib/animations.js'
 import { playMoveSound, playSound } from '../lib/sound.js'
 import { checkDrills, mateDrills } from '../data/mates.js'
+import { moveWords } from '../lib/moveText.js'
 
 function DrillTrainer({ drill, goal, onSolved }) {
   const gameRef = useRef(null)
@@ -65,8 +66,8 @@ function DrillTrainer({ drill, goal, onSolved }) {
       tone: 'good',
       text:
         goal === 'mate'
-          ? `¡Mate con ${drill.piece.toLowerCase()}! ${move.san} remata la posición.`
-          : `¡Jaque con ${drill.piece.toLowerCase()}! ${move.san}${game.isCheckmate() ? ' y además es mate.' : ' golpea al rey.'}`,
+          ? `¡Mate con ${drill.piece.toLowerCase()}! Mueve ${moveWords(drill.fen, move.san)} (${move.san}).`
+          : `¡Jaque con ${drill.piece.toLowerCase()}! Mueve ${moveWords(drill.fen, move.san)} (${move.san}).`,
     })
     onSolved?.()
   }
@@ -88,7 +89,7 @@ function DrillTrainer({ drill, goal, onSolved }) {
   function showHint() {
     if (solved) return
     if (goal === 'mate') {
-      setMessage({ tone: 'hint', text: `Pista: ${drill.solution}.` })
+      setMessage({ tone: 'hint', text: `Pista: ${moveWords(drill.fen, drill.solution)} (${drill.solution}).` })
       return
     }
     for (const move of game.moves({ verbose: true })) {
@@ -96,7 +97,10 @@ function DrillTrainer({ drill, goal, onSolved }) {
       const check = game.isCheck()
       game.undo()
       if (check) {
-        setMessage({ tone: 'hint', text: `Pista: ${move.san} da jaque.` })
+        setMessage({
+          tone: 'hint',
+          text: `Pista: ${moveWords(game.fen(), move.san)} (${move.san}).`,
+        })
         return
       }
     }

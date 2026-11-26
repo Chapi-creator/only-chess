@@ -22,41 +22,42 @@ export function reasonFor(bestSan, ply) {
   return 'La pieza habría quedado mucho más activa.'
 }
 
-export function feedbackFor({ loss, bestSan, userSan, ply, isBest }) {
+export function feedbackFor({ loss, bestSan, userSan, ply, isBest, userText = '', bestText = '' }) {
   if (!bestSan) return null
-  const played = userSan ? `Jugaste ${userSan}. ` : ''
+  const played = userSan ? `Jugaste ${userText || userSan}${userText ? ` (${userSan})` : ''}. ` : ''
+  const best = bestText ? `${bestText} (${bestSan})` : bestSan
   if (isBest || loss <= 12) {
     return {
       tone: 'good',
       title: 'Mejor jugada',
-      text: `${played}${bestSan} es exactamente lo que jugaría un maestro aquí.`,
+      text: `${played}Es exactamente lo que jugaría un maestro aquí.`,
     }
   }
   if (loss <= 45) {
     return {
       tone: 'good',
       title: 'Buena jugada',
-      text: `${played}Mantienes la posición. ${bestSan} era un poco más preciso: ${reasonFor(bestSan, ply).toLowerCase()}`,
+      text: `${played}Mantienes la posición. ${best} era un poco más preciso: ${reasonFor(bestSan, ply).toLowerCase()}`,
     }
   }
   if (loss <= 110) {
     return {
       tone: 'warn',
       title: 'Imprecisión',
-      text: `${played}Dejaste escapar ~${pawns(loss)} peones de evaluación. La mejor era ${bestSan}. ${reasonFor(bestSan, ply)}`,
+      text: `${played}Dejaste escapar ~${pawns(loss)} peones de evaluación. La mejor era ${best}. ${reasonFor(bestSan, ply)}`,
     }
   }
   if (loss <= 260) {
     return {
       tone: 'bad',
       title: 'Error',
-      text: `${played}Costó ~${pawns(loss)} peones. Debías jugar ${bestSan}. ${reasonFor(bestSan, ply)}`,
+      text: `${played}Costó ~${pawns(loss)} peones. Debías jugar ${best}. ${reasonFor(bestSan, ply)}`,
     }
   }
   return {
     tone: 'bad',
     title: 'Error grave',
-    text: `${played}Perdiste ~${pawns(loss)} peones de evaluación. ${bestSan} era la jugada. ${reasonFor(bestSan, ply)}`,
+    text: `${played}Perdiste ~${pawns(loss)} peones de evaluación. ${best} era la jugada. ${reasonFor(bestSan, ply)}`,
   }
 }
 

@@ -97,7 +97,7 @@ export const openings = [
     side: 'w',
     line: ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'c3', 'Nf6', 'd4', 'exd4', 'cxd4', 'Bb4+', 'Nc3', 'Nxe4', 'O-O'],
     idea: 'Desarrollo rápido y centro móvil. El alfil en c4 apunta a f7 y la ruptura d4 llega con tempo. Es la mejor apertura para aprender los principios clásicos sin memorizar teoría.',
-    plan: 'Construye el centro con c3 y d4, enroca y presiona f7. Si las negras aceptan el peón de e4, castiga con Re1 y Bg5.',
+    plan: 'Construye el centro con c3 y d4, enroca y presiona f7. Si las negras aceptan el peón de e4, castiga con la torre a e1 y el alfil a g5.',
   },
   {
     id: 'najdorf',
@@ -105,8 +105,8 @@ export const openings = [
     eco: 'B90–B99',
     side: 'b',
     line: ['e4', 'c5', 'Nf3', 'd6', 'd4', 'cxd4', 'Nxd4', 'Nf6', 'Nc3', 'a6', 'Be3', 'e5', 'Nb3', 'Be6', 'f3', 'Be7'],
-    idea: 'La respuesta más ambiciosa contra e4. Las negras cambian el peón c por el d blanco y crean un centro asimétrico: blancas atacan el flanco de rey, negras el de dama. …a6 controla b5 y prepara …b5.',
-    plan: 'Presiona el flanco de dama con …b5, …Bb7 y …Rc8, mientras blancas atacan al rey. Es una carrera: gana quien llegue primero.',
+    idea: 'La respuesta más ambiciosa contra e4. Las negras cambian el peón c por el d blanco y crean un centro asimétrico: blancas atacan el flanco de rey, negras el de dama. el peón a a6 controla b5 y prepara el avance a b5.',
+    plan: 'Presiona el flanco de dama con el peón a b5, el alfil a b7 y la torre a c8, mientras blancas atacan al rey. Es una carrera: gana quien llegue primero.',
   },
   {
     id: 'francesa',
@@ -114,8 +114,8 @@ export const openings = [
     eco: 'C00–C19',
     side: 'b',
     line: ['e4', 'e6', 'd4', 'd5', 'Nc3', 'Nf6', 'Bg5', 'Be7', 'e5', 'Nfd7', 'Bxe7', 'Qxe7'],
-    idea: 'Negras construyen una muralla con …e6 y …d5 y atacan el centro blanco con …c5. El alfil de c8 es el problema eterno: hay que activarlo con …b6 o …f6.',
-    plan: 'Ataca d4 con …c5 y …Nc6, y resuelve el alfil de c8. Si blancas cierran con e5, juega contra d4 y el flanco de dama.',
+    idea: 'Negras construyen una muralla con los peones en e6 y d5 y atacan el centro blanco con el peón a c5. El alfil de c8 es el problema eterno: hay que activarlo con el peón a b6 o a f6.',
+    plan: 'Ataca d4 con el peón a c5 y el caballo a c6, y resuelve el alfil de c8. Si blancas cierran con e5, juega contra d4 y el flanco de dama.',
   },
   {
     id: 'carokann',
@@ -123,8 +123,8 @@ export const openings = [
     eco: 'B10–B19',
     side: 'b',
     line: ['e4', 'c6', 'd4', 'd5', 'Nc3', 'dxe4', 'Nxe4', 'Bf5', 'Ng3', 'Bg6', 'h4', 'h6'],
-    idea: 'Sólida y sin debilidades: negras cambian en e4 y desarrollan el alfil a f5 antes de cerrar con …e6. Es la apertura del jugador paciente que quiere finales sanos.',
-    plan: 'Desarrolla el alfil fuera de la cadena de peones, juega …e6 y …Nf6, y busca un final cómodo. No fuerces ataques.',
+    idea: 'Sólida y sin debilidades: negras cambian en e4 y desarrollan el alfil a f5 antes de cerrar con el peón a e6. Es la apertura del jugador paciente que quiere finales sanos.',
+    plan: 'Desarrolla el alfil fuera de la cadena de peones, juega el peón a e6 y el caballo a f6, y busca un final cómodo. No fuerces ataques.',
   },
   {
     id: 'londres',
@@ -132,8 +132,8 @@ export const openings = [
     eco: 'D02',
     side: 'w',
     line: ['d4', 'd5', 'Bf4', 'Nf6', 'e3', 'e6', 'Nf3', 'c5', 'c3', 'Nc6', 'Nbd2'],
-    idea: 'Un sistema fácil de aprender y difícil de castigar: Bf4 sale antes de e3, la estructura c3/e3 sostiene el centro y las piezas encuentran casillas naturales. Ideal para empezar con blancas.',
-    plan: 'Coloca Bf4, e3, Nf3, Bd3 y Nbd2, enroca y juega e4 o c4 según la respuesta negra. La idea es un ataque lento con Ne5 y Qf3.',
+    idea: 'Un sistema fácil de aprender y difícil de castigar: el alfil sale a f4 antes de jugar e3, la estructura de peones en c3 y e3 sostiene el centro y las piezas encuentran casillas naturales. Ideal para empezar con blancas.',
+    plan: 'Coloca el alfil en f4, los peones en e3 y c3, los caballos en f3 y d2 y el otro alfil en d3; enroca y juega e4 o c4 según la respuesta negra. La idea es un ataque lento con el caballo a e5 y la dama a f3.',
   },
   {
     id: 'india',
@@ -141,8 +141,8 @@ export const openings = [
     eco: 'E60–E99',
     side: 'b',
     line: ['d4', 'Nf6', 'c4', 'g6', 'Nc3', 'Bg7', 'e4', 'd6', 'Nf3', 'O-O', 'Be2', 'e5', 'O-O'],
-    idea: 'Negras ceden centro para atacarlo después. El fianchetto de g7, …e5 y …Nc6 presionan d4, y el contraataque en el flanco de dama con …c5 y …f5 es el plan de siempre.',
-    plan: 'Presiona d4 con …e5 y …Nc6, expande en el flanco de dama y busca la ruptura …f5 cuando el centro esté cerrado.',
+    idea: 'Negras ceden centro para atacarlo después. El fianchetto de g7, el peón a e5 y el caballo a c6 presionan d4, y el contraataque en el flanco de dama con los peones a c5 y f5 es el plan de siempre.',
+    plan: 'Presiona d4 con el peón a e5 y el caballo a c6, expande en el flanco de dama y busca la ruptura f5 cuando el centro esté cerrado.',
   },
   {
     id: 'escandinava',
@@ -151,7 +151,7 @@ export const openings = [
     side: 'b',
     line: ['e4', 'd5', 'exd5', 'Qxd5', 'Nc3', 'Qa5', 'd4', 'Nf6', 'Nf3', 'c6', 'Bc4', 'Bf5'],
     idea: 'Directa: negras cambian el peón central en la primera jugada. La dama sale pronto y hay que colocarla en a5, donde no estorba. Sencilla de aprender y sorprendente para el rival.',
-    plan: 'Coloca la dama en a5, desarrolla …Nf6, …Bf5 y …e6, y enroca. Evita los jaques tempranos y busca un final sólido.',
+    plan: 'Coloca la dama en a5, desarrolla el caballo a f6, el alfil a f5 y el peón a e6, y enroca. Evita los jaques tempranos y busca un final sólido.',
   },
 ]
 

@@ -6,11 +6,11 @@ export const gambits = [
     side: 'w',
     level: 'Fundamento',
     line: ['d4', 'd5', 'c4', 'dxc4', 'e3', 'Nf6', 'Bxc4', 'e6', 'Nf3', 'c5', 'O-O'],
-    idea: 'Ofreces el peón c4 para desviar el peón de d5 y construir el centro con e3 y Bxc4. No es un sacrificio real: el peón casi siempre vuelve. Es la apertura más sana para aprender a jugar con blancas.',
+    idea: 'Ofreces el peón c4 para desviar el peón de d5 y construir el centro con e3 y la captura del alfil en c4. No es un sacrificio real: el peón casi siempre vuelve. Es la apertura más sana para aprender a jugar con blancas.',
     clave: 'El objetivo no es el peón: es el centro y la diagonal del alfil hacia f7.',
     trampas: [
       'Si las negras intentan retener el peón con …b5, juega a4 y abre la columna a.',
-      'No recuperes el peón con la dama: desarrolla primero con e3, Bxc4 y Nf3.',
+      'No recuperes el peón con la dama: desarrolla primero con e3, el alfil a c4 y el caballo a f3.',
     ],
   },
   {
@@ -20,11 +20,11 @@ export const gambits = [
     side: 'w',
     level: 'Romántico',
     line: ['e4', 'e5', 'f4', 'exf4', 'Nf3', 'g5', 'h4', 'g4', 'Ne5'],
-    idea: 'El gambito clásico de ataque: entregas el peón f para abrir la columna f, ganar tiempo con Nf3 y lanzar las piezas contra el rey. Es la escuela del ajedrez agresivo y del cálculo concreto.',
+    idea: 'El gambito clásico de ataque: entregas el peón f para abrir la columna f, ganar tiempo con el caballo a f3 y lanzar las piezas contra el rey. Es la escuela del ajedrez agresivo y del cálculo concreto.',
     clave: 'Cambias un peón por líneas abiertas y por un caballo dominante en e5.',
     trampas: [
       '…g5 es ambiciosa: responde h4 y golpea el flanco de rey antes de que se organice.',
-      'Si las negras devuelven el peón con …d5, no te aferres: desarrolla y enroca.',
+      'Si las negras devuelven el peón con el avance d5, no te aferres: desarrolla y enroca.',
     ],
   },
   {
@@ -37,7 +37,7 @@ export const gambits = [
     idea: 'El gambito favorito de la era romántica: b4 desvía el alfil de c5 y c3–d4 construye un centro móvil con tempo. Blancas obtienen desarrollo rápido y presión sobre f7.',
     clave: 'El peón b4 compra tiempo: cada retirada del alfil negro es una jugada gratis de desarrollo.',
     trampas: [
-      'Después de …Bxb4, c3 y d4 llegan con tempo; el alfil debe volver a a5 o e7.',
+      'Después de que el alfil capture en b4, los peones a c3 y d4 llegan con tempo; el alfil debe volver a a5 o e7.',
       'No recuperes b4 de inmediato: abre el centro y enroca antes de cobrar.',
     ],
   },
@@ -51,7 +51,7 @@ export const gambits = [
     idea: 'Dos peones por desarrollo ultrarrápido y diagonales abiertas hacia f7. Es puro cálculo: si las negras se defienden con precisión, la compensación se evapora; si dudan, el ataque llega solo.',
     clave: 'Dos peones no son nada si tu alfil de b2 y tu dama miran al rey enemigo.',
     trampas: [
-      'Contra …d5, captura en d5 y mantén la iniciativa sobre f7 y b7.',
+      'Contra el avance d5, captura en d5 y mantén la iniciativa sobre f7 y b7.',
       'Si las negras devuelven material para enrocar, cambia el plan: desarrolla y presiona.',
     ],
   },
@@ -62,10 +62,10 @@ export const gambits = [
     side: 'b',
     level: 'Trampa',
     line: ['d4', 'e5', 'dxe5', 'Nc6', 'Nf3', 'Qe7', 'Bf4', 'Qb4+'],
-    idea: 'Una trampa para negras: entregas e5 para ganar tiempos con …Nc6 y …Qe7. La clave es …Qb4+, que ataca b2 y e1 a la vez y castiga el desarrollo descuidado de blancas.',
-    clave: '…Qb4+ no busca mate: busca colgar b2, la torre a1 y el caballo de c3.',
+    idea: 'Una trampa para negras: entregas e5 para ganar tiempos con el caballo a c6 y la dama a e7. La clave es la dama a b4 con jaque, que ataca b2 y e1 a la vez y castiga el desarrollo descuidado de blancas.',
+    clave: 'La dama a b4 con jaque no busca mate: busca colgar b2, la torre a1 y el caballo de c3.',
     trampas: [
-      'Si blancas responden Bd2, …Qxb2 gana material y amenaza la torre a1.',
+      'Si blancas responden con el alfil a d2, la dama captura en b2, gana material y amenaza la torre a1.',
       'No uses esta línea contra rivales preparados: es una apuesta, no una apertura sólida.',
     ],
   },
@@ -76,10 +76,10 @@ export const gambits = [
     side: 'b',
     level: 'Activo',
     line: ['d4', 'Nf6', 'c4', 'e5', 'dxe5', 'Ng4', 'Bf4', 'Nc6', 'Nf3', 'Bb4+'],
-    idea: 'Negras entregan el peón e5 a cambio de piezas activas y presión sobre c3 y e5. El caballo de g4 molesta, el de c6 presiona y el alfil de b4+ desordena el enroque blanco.',
+    idea: 'Negras entregan el peón e5 a cambio de piezas activas y presión sobre c3 y e5. El caballo de g4 molesta, el de c6 presiona y el alfil a b4 con jaque desordena el enroque blanco.',
     clave: 'La compensación está en las casillas, no en el material: c3, d4 y e5.',
     trampas: [
-      'Si blancas juegan Bf4, …Bb4+ gana tempo y complica el enroque.',
+      'Si blancas juegan el alfil a f4, el alfil a b4 con jaque gana tempo y complica el enroque.',
       'No cambies caballos sin motivo: necesitas piezas para presionar el centro.',
     ],
   },
@@ -94,7 +94,7 @@ export const gambits = [
     clave: 'El peón b5 es una inversión: columna a, alfil en a6 y presión sobre e4/d5.',
     trampas: [
       'No recuperes el peón b5: la columna a y el alfil valen más que el material.',
-      'Contra un centro blanco grande, presiona e4 y d5 con …Bb7 y …Nbd7.',
+      'Contra un centro blanco grande, presiona e4 y d5 con el alfil a b7 y el caballo a d7.',
     ],
   },
   {
@@ -107,7 +107,7 @@ export const gambits = [
     idea: 'Contra la Siciliana: entregas un peón para desarrollar todas las piezas con naturalidad y abrir las columnas c y d. Es el gambito más fácil de jugar para quien empieza a atacar.',
     clave: 'Desarrollo rápido, columnas abiertas y presión sobre d6 y f7: eso compra el peón.',
     trampas: [
-      'Desarrolla con Bc4 y Qe2, enroca y presiona d6 y f7 antes de lanzar peones.',
+      'Desarrolla el alfil a c4 y la dama a e2, enroca y presiona d6 y f7 antes de lanzar peones.',
       'Evita cambios innecesarios: si te quedas sin piezas, el peón pesa más que tu ataque.',
     ],
   },
@@ -194,7 +194,7 @@ export const concepts = [
         'Las negras frenan d4 con d5.',
         'Ofrece el peón c4: el gambito de dama.',
         'Si acepta, el peón sale del centro.',
-        'Prepara Bxc4 para recuperar el peón.',
+        'Prepara la captura del alfil en c4 para recuperar el peón.',
         'Desarrolla y ataca e4.',
         'Recupera el peón y apunta a f7: la compensación es el centro y la diagonal.',
       ],
@@ -216,11 +216,11 @@ export const concepts = [
         'El alfil apunta a f7, la casilla más débil.',
         'Desarrolla, pero no defiende f7.',
         'La dama se suma al ataque: dos atacantes sobre f7.',
-        '…Nf6 ignora la amenaza: Qxf7 es mate.',
+        'El caballo a f6 ignora la amenaza: la dama captura en f7 y da mate.',
       ],
       highlights: ['h5', 'c4', 'f7'],
       caption:
-        'La dama en h5 y el alfil en c4 apuntan a f7, que solo defiende el rey. …Nf6 no hizo nada por esa casilla: Qxf7 es mate. La táctica nació de un descuido.',
+        'La dama en h5 y el alfil en c4 apuntan a f7, que solo defiende el rey. el caballo a f6 no hizo nada por esa casilla: la dama captura en f7 y da mate. La táctica nació de un descuido.',
     },
   },
   {
@@ -236,15 +236,15 @@ export const concepts = [
         'Ataca e5.',
         'Defiende e5.',
         'Apunta a f7.',
-        'Desarrolla, pero permite Ng5.',
+        'Desarrolla, pero permite que el caballo salte a g5.',
         'Doble ataque sobre f7: el alfil ya apunta allí.',
         'Contragolpe central: si las blancas se descuidan, d5 les da problemas.',
         'Captura al paso del peón.',
-        'Recaptura, pero deja f7 a merced de Nxf7: hay que calcular la red de jaques antes de jugar.',
+        'Recaptura, pero deja f7 para que el caballo capture allí: hay que calcular la red de jaques antes de jugar.',
       ],
       highlights: ['g5', 'c4', 'f7'],
       caption:
-        'El caballo de g5 y el alfil de c4 ya miran f7. Antes de mover hay que calcular Nxf7: el rey debe capturar y entra en una red de jaques.',
+        'El caballo de g5 y el alfil de c4 ya miran f7. Antes de mover hay que calcular la captura del caballo en f7: el rey debe capturar y entra en una red de jaques.',
     },
   },
   {
@@ -258,11 +258,11 @@ export const concepts = [
         'f3 debilita la diagonal e1–h4 para siempre.',
         'e5 controla el centro y abre la salida de la dama.',
         'g4 abre del todo la diagonal: la debilidad ya no se puede reparar.',
-        'Qh4#: la dama entra por la diagonal que los peones blancos abrieron.',
+        'La dama entra en h4 y da mate por la diagonal que los peones blancos abrieron.',
       ],
       highlights: ['f3', 'g4', 'h4', 'e1'],
       caption:
-        'f3 y g4 abrieron la diagonal e1–h4 para siempre. Esas casillas ya no se pueden reparar: la dama negra entra con Qh4 y da mate.',
+        'f3 y g4 abrieron la diagonal e1–h4 para siempre. Esas casillas ya no se pueden reparar: la dama negra entra en h4 y da mate.',
     },
   },
   {
@@ -299,7 +299,7 @@ export const puzzles = [
     setup: ['e4', 'e5', 'Bc4', 'Nc6', 'Qh5', 'Nf6'],
     solution: ['Qxf7#'],
     hint: 'La dama y el alfil apuntan juntos a f7.',
-    lesson: 'Nunca defiendas f7 con una jugada que no haga nada: …Nf6 permite el mate clásico.',
+    lesson: 'Nunca defiendas f7 con una jugada que no haga nada: mover el caballo a f6 permite el mate clásico.',
   },
   {
     id: 'loco',

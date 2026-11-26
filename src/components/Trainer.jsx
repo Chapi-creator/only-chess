@@ -3,6 +3,7 @@ import { Chess } from 'chess.js'
 import Board from './Board.jsx'
 import { useMoveAnimation } from '../lib/animations.js'
 import { playMoveSound, playSound } from '../lib/sound.js'
+import { moveWords } from '../lib/moveText.js'
 
 const strip = (san) => san.replace(/[+#!?]/g, '')
 
@@ -147,7 +148,7 @@ export default function Trainer({
   function hint() {
     if (done || ply >= line.length) return
     if (game.turn() !== side) return
-    setMessage({ type: 'hint', text: `Pista: ${line[ply]}` })
+    setMessage({ type: 'hint', text: `Pista: ${moveWords(game.fen(), line[ply])} (${line[ply]}).` })
   }
 
   return (

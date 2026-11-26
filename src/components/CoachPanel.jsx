@@ -1,9 +1,16 @@
-export default function CoachPanel({ briefing, botNote, messages }) {
+import { capitalize, moveWords, sanWords } from '../lib/moveText.js'
+
+export default function CoachPanel({ fen, briefing, botNote, messages }) {
+  const plain = (san) => (fen ? moveWords(fen, san) : sanWords(san))
+
   return (
     <div className="coach-panel">
       {botNote && (
         <article className="coach-block">
-          <span className="coach-label">El rival jugó {botNote.san}</span>
+          <span className="coach-label">
+            El rival jugó {botNote.plain ?? sanWords(botNote.san)}{' '}
+            {botNote.san && <span className="move-san">({botNote.san})</span>}
+          </span>
           <p>{botNote.text}</p>
         </article>
       )}
@@ -19,7 +26,10 @@ export default function CoachPanel({ briefing, botNote, messages }) {
             <>
               <div className="coach-row">
                 <span className="coach-label">Tu mejor jugada</span>
-                <strong className="coach-best">{briefing.best.san}</strong>
+                <strong className="coach-best">
+                  {capitalize(plain(briefing.best.san))}{' '}
+                  <span className="move-san">({briefing.best.san})</span>
+                </strong>
               </div>
               <p>{briefing.best.idea}.</p>
             </>
@@ -29,7 +39,11 @@ export default function CoachPanel({ briefing, botNote, messages }) {
             <ul className="coach-options">
               {briefing.options.map((option) => (
                 <li key={option.san}>
-                  <strong>{option.san}</strong> — {option.idea.toLowerCase()}
+                  <strong>
+                    {capitalize(plain(option.san))}{' '}
+                    <span className="move-san">({option.san})</span>
+                  </strong>{' '}
+                  — {option.idea.toLowerCase()}
                 </li>
               ))}
             </ul>
@@ -50,10 +64,10 @@ export default function CoachPanel({ briefing, botNote, messages }) {
             </p>
           )}
 
-          {briefing.continuation.length > 2 && (
+          {briefing.continuationText?.length > 2 && (
             <p className="coach-line">
               <span className="coach-tag">Línea del motor:</span>{' '}
-              {briefing.continuation.join(' ')}
+              {briefing.continuationText.join(' → ')}
             </p>
           )}
 

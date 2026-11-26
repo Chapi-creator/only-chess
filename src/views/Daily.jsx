@@ -9,6 +9,8 @@ import { buildMistakePuzzles, dueMistakes, readSchedules } from '../lib/mistakeP
 import { moveIdea } from '../lib/coachAnalysis.js'
 import { pawns } from '../lib/coach.js'
 import { dailyStreak, daySeed, todayKey } from '../lib/daily.js'
+import { clearDailySession, readDailySession, saveDailySession } from '../lib/dailySession.js'
+import { moveWords } from '../lib/moveText.js'
 
 const STRIP = /[+#!?]/g
 
@@ -50,8 +52,16 @@ export default function Daily({ progress, onExit }) {
     return chess.turn()
   }, [tactic])
 
-  const [step, setStep] = useState(0)
-  const [ready, setReady] = useState(false)
+  const saved = useMemo(() => readDailySession(today), [today])
+  const resume = useMemo(() => {
+    if (!saved) return { step: 0, done: [] }
+    let index = saved.step
+    while (index < STEPS.length - 1 && saved.done[index]) index += 1
+    return { step: index, done: saved.done }
+  }, [saved])
+  const [step, setStep] = useState(resume.step)
+  const [doneSteps, setDoneSteps] = useState(resume.done)
+  const [ready, setReady] = useState(Boolean(resume.done[resume.step]))
   const [finished, setFinished] = useState(false)
 
   const current = STEPS[step]
@@ -59,17 +69,35 @@ export default function Daily({ progress, onExit }) {
   const doneToday = progress.daily.includes(today)
   const shownStreak = finished && !doneToday ? dailyStreak([...progress.daily, today]) : streak
 
+  function completeStep() {
+    setDoneSteps((previous) => {
+      const done = [...previous]
+      done[step] = true
+      saveDailySession(today, { step, done })
+      return done
+    })
+    setReady(true)
+  }
+
   function next() {
+    const done = [...doneSteps]
+    done[step] = true
     if (step + 1 >= STEPS.length) {
       setFinished(true)
       progress.addDaily(today)
+      clearDailySession()
       return
     }
-    setStep(step + 1)
-    setReady(false)
+    const nextStep = step + 1
+    setDoneSteps(done)
+    setStep(nextStep)
+    setReady(Boolean(done[nextStep]))
+    saveDailySession(today, { step: nextStep, done })
   }
 
   function restart() {
+    clearDailySession()
+    setDoneSteps([])
     setStep(0)
     setReady(false)
     setFinished(false)
@@ -125,14 +153,14 @@ export default function Daily({ progress, onExit }) {
           {STEPS.map((item, index) => (
             <span
               key={item.id}
-              className={`daily-step ${index < step ? 'done' : ''} ${index === step ? 'active' : ''}`}
+              className={`daily-step ${index < step || doneSteps[index] ? 'done' : ''} ${index === step ? 'active' : ''}`}
             >
               {item.label}
             </span>
           ))}
         </div>
         <div className="bar big" aria-hidden="true">
-          <i style={{ width: `${(step / STEPS.length) * 100}%` }} />
+          <i style={{ width: `${((step + (ready ? 1 : 0)) / STEPS.length) * 100}%` }} />
         </div>
       </header>
 
@@ -150,7 +178,7 @@ export default function Daily({ progress, onExit }) {
             side={tacticSide}
             orientation={tacticSide}
             label={`Táctica: ${tactic.title}`}
-            onComplete={() => setReady(true)}
+            onComplete={completeStep}
           />
           <p className="daily-why">{tactic.lesson}</p>
           {ready && (
@@ -175,7 +203,7 @@ export default function Daily({ progress, onExit }) {
             color={mate.fen.split(' ')[1] ?? 'w'}
             title={`Mate: ${mate.title}`}
             idea={mate.idea}
-            onDone={() => setReady(true)}
+            onDone={completeStep}
           />
           {ready && (
             <button type="button" className="btn primary wide" onClick={next}>
@@ -201,7 +229,7 @@ export default function Daily({ progress, onExit }) {
             side={opening.side}
             orientation={opening.side}
             label={`Apertura: ${opening.name}`}
-            onComplete={() => setReady(true)}
+            onComplete={completeStep}
           />
           {ready && (
             <button type="button" className="btn primary wide" onClick={next}>
@@ -219,8 +247,9 @@ export default function Daily({ progress, onExit }) {
               <span className="report-tag bad">−{pawns(mistake.loss)} peones</span>
             </div>
             <p className="tiny muted">
-              Jugada {mistake.moveNo} de tu partida. Jugaste {mistake.played}: encuentra ahora la
-              jugada que debías hacer.
+              Jugada {mistake.moveNo} de tu partida. Jugaste{' '}
+              {moveWords(mistake.fen, mistake.played)} ({mistake.played}): encuentra ahora la jugada
+              que debías hacer.
             </p>
             <PositionSolver
               key={mistake.id}
@@ -229,7 +258,7 @@ export default function Daily({ progress, onExit }) {
               color={mistake.color}
               title="Puzzle de tu error"
               idea={mistakeIdea}
-              onDone={() => setReady(true)}
+              onDone={completeStep}
             />
             {ready && (
               <button type="button" className="btn primary wide" onClick={next}>

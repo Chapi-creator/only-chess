@@ -2054,3 +2054,12 @@ p {
 .backup-section .card {
   margin-top: 10px;
 }
+
+/* ---------- Nombre llano de las jugadas ---------- */
+
+.move-san {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  opacity: 0.6;
+  white-space: nowrap;
+}

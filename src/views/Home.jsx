@@ -4,6 +4,7 @@ import { checkDrills, mateDrills } from '../data/mates.js'
 import { levelFor } from '../lib/progress.js'
 import { estimateRating, levelLabel } from '../lib/rating.js'
 import { dailyStreak, todayKey } from '../lib/daily.js'
+import { readDailySession } from '../lib/dailySession.js'
 import { backupSummary, buildBackupText, parseBackup, restoreBackup } from '../lib/backup.js'
 import { copyText, downloadText } from '../lib/pgn.js'
 import Daily from './Daily.jsx'
@@ -42,7 +43,10 @@ export default function Home({ progress, go }) {
   const recent = progress.games.slice(-5).reverse()
   const estimate = estimateRating(progress.games)
   const streak = dailyStreak(progress.daily)
-  const todayDone = progress.daily.includes(todayKey())
+  const today = todayKey()
+  const todayDone = progress.daily.includes(today)
+  const session = readDailySession(today)
+  const dailyDoneCount = todayDone ? 4 : (session?.done ?? []).filter(Boolean).length
 
   if (dailyOpen) {
     return <Daily progress={progress} onExit={() => setDailyOpen(false)} />
@@ -120,7 +124,13 @@ export default function Home({ progress, go }) {
         <div className="daily-card-head">
           <div>
             <p className="eyebrow">Sesión diaria · 10–15 min</p>
-            <h2>{todayDone ? 'Ya entrenaste hoy' : 'Entrena hoy'}</h2>
+            <h2>
+              {todayDone
+                ? 'Ya entrenaste hoy'
+                : dailyDoneCount > 0
+                  ? 'Sesión en curso'
+                  : 'Entrena hoy'}
+            </h2>
           </div>
           <span className="streak-badge">
             {streak} {streak === 1 ? 'día' : 'días'} de racha
@@ -132,8 +142,17 @@ export default function Home({ progress, go }) {
           <li>Apertura</li>
           <li>Un error tuyo</li>
         </ul>
+        {!todayDone && dailyDoneCount > 0 && (
+          <p className="tiny muted daily-progress">
+            {dailyDoneCount} de 4 bloques completados · puedes retomarla donde la dejaste
+          </p>
+        )}
         <button type="button" className="btn primary wide" onClick={() => setDailyOpen(true)}>
-          {todayDone ? 'Repetir la sesión' : 'Empezar sesión'}
+          {todayDone
+            ? 'Repetir la sesión'
+            : dailyDoneCount > 0
+              ? `Continuar sesión · ${dailyDoneCount} de 4`
+              : 'Empezar sesión'}
         </button>
       </section>
 
